@@ -5,6 +5,7 @@ import lex from "../../assets/lex.gif";
 import agroraculum from "../../assets/agroraculum.png";
 import karaokeQueue from "../../assets/karaoke-queue.png";
 import marigilLandingPage from "../../assets/marigil-landing-page.png";
+import brewspot from "../../assets/brewspot.png";
 
 import {
   Paper,
@@ -78,6 +79,13 @@ function Card({ image, title, category, imagePosition, link, repo }: CardProps) 
 }
 
 const data = [
+  {
+    image: brewspot,
+    title: "BrewSpot",
+    category: "Flutter - Supabase - SQLite offline - AdMob",
+    imagePosition: "left center",
+    link: "https://play.google.com/store/apps/details?id=dev.leonardosouza.brewspot",
+  },
   {
     image: marigilLandingPage,
     title: "Mari Gil — Landing Page",

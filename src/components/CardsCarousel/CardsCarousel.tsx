@@ -25,10 +25,11 @@ interface CardProps {
   category: string;
   imagePosition?: string;
   link?: string;
+  website?: string;
   repo?: string;
 }
 
-function Card({ image, title, category, imagePosition, link, repo }: CardProps) {
+function Card({ image, title, category, imagePosition, link, website, repo }: CardProps) {
   const { t } = useTranslation();
   return (
     <Paper
@@ -62,6 +63,17 @@ function Card({ image, title, category, imagePosition, link, repo }: CardProps) 
             {t("projects.accessProject")}
           </Button>
         )}
+        {website && (
+          <Button
+            component="a"
+            href={website}
+            target="_blank"
+            variant="white"
+            color="dark"
+          >
+            {t("projects.accessWebsite")}
+          </Button>
+        )}
         {repo && (
           <Button
             component="a"
@@ -85,6 +97,7 @@ const data = [
     category: "Flutter - Supabase - SQLite offline - AdMob",
     imagePosition: "left center",
     link: "https://play.google.com/store/apps/details?id=dev.leonardosouza.brewspot",
+    website: "https://brewspot.leonardosouza.dev/",
   },
   {
     image: marigilLandingPage,

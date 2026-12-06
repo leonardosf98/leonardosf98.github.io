@@ -22,4 +22,10 @@ i18n
     interpolation: { escapeValue: false },
   });
 
+const htmlLang: Record<string, string> = { pt: "pt-BR", en: "en", es: "es" };
+
+i18n.on("languageChanged", (lng) => {
+  document.documentElement.lang = htmlLang[lng.split("-")[0]] ?? lng;
+});
+
 export default i18n;

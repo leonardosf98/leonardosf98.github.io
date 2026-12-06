@@ -3,6 +3,7 @@
     "links": {
       "about": "Sobre mim",
       "skills": "Habilidades",
+      "experience": "Experiência",
       "projects": "Projetos"
     },
     "siteTitle": "leonardosouza.dev",
@@ -26,7 +27,12 @@
     "bulletTwoTitle": "Criação de agentes e programação com agentes",
     "bulletTwoContent": "Crio agentes para programação, gestão de boards no Jira e automação de fluxos, além de skills que padronizam como eles trabalham. Programo com agentes no dia a dia usando Cursor, Claude Code e GitHub Copilot — na Intelipost, eles fazem parte do nosso fluxo de desenvolvimento, da especificação ao pull request.",
     "bulletThreeTitle": "Formação acadêmica e experiência internacional",
-    "bulletThreeContent": "Graduando em Sistemas para Internet (FATEC), fui monitor de Lógica de Programação e concluí um intercâmbio acadêmico pela FATEC no Instituto Politécnico de Bragança (Portugal), com aulas integralmente em inglês."
+    "bulletThreeContent": "Formado em Sistemas para Internet (FATEC), fui monitor de Lógica de Programação e concluí um intercâmbio acadêmico pela FATEC no Instituto Politécnico de Bragança (Portugal), com aulas integralmente em inglês.",
+    "story": {
+      "fcamara": "Na FCamara",
+      "tcc": "Apresentando meu TCC",
+      "ipb": "Intercâmbio no IPB, Portugal"
+    }
   },
   "skills": {
     "title": "Habilidades",
@@ -53,5 +59,8 @@
   },
   "companies": {
     "title": "Empresas onde atuei"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados."
   }
 }

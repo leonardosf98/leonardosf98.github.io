@@ -56,11 +56,12 @@ export function ActionsGrid() {
     return (
       <UnstyledButton
         key={item.id}
-        component={isAws ? "a" : "button"}
+        component={isAws ? "a" : "div"}
         href={isAws ? certificateUrl : undefined}
         target={isAws ? "_blank" : undefined}
         rel={isAws ? "noopener noreferrer" : undefined}
         className={classes.item}
+        data-link={isAws || undefined}
       >
         <item.icon color={theme.colors[item.color][6]} size="2rem" />
 
@@ -76,7 +77,7 @@ export function ActionsGrid() {
   });
 
   return (
-    <Card withBorder radius="md" className={classes.card}>
+    <Card withBorder radius="md" className={classes.card} id="skills">
       <Group justify="space-between">
         <Text className={classes.title}>{t("skills.title")}</Text>
       </Group>

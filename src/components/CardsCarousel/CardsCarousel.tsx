@@ -7,14 +7,7 @@ import karaokeQueue from "../../assets/karaoke-queue.png";
 import marigilLandingPage from "../../assets/marigil-landing-page.png";
 import brewspot from "../../assets/brewspot.png";
 
-import {
-  Paper,
-  Text,
-  Title,
-  Button,
-  rem,
-  Group,
-} from "@mantine/core";
+import { Paper, Text, Title, Button, rem, Group } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import classes from "./CardsCarousel.module.css";
 import { Container } from "@mantine/core";
@@ -33,7 +26,6 @@ function Card({ image, title, category, imagePosition, link, website, repo }: Ca
   const { t } = useTranslation();
   return (
     <Paper
-      id="projects"
       shadow="md"
       p="xl"
       radius="md"
@@ -57,6 +49,7 @@ function Card({ image, title, category, imagePosition, link, website, repo }: Ca
             component="a"
             href={link}
             target="_blank"
+            rel="noopener noreferrer"
             variant="white"
             color="dark"
           >
@@ -68,6 +61,7 @@ function Card({ image, title, category, imagePosition, link, website, repo }: Ca
             component="a"
             href={website}
             target="_blank"
+            rel="noopener noreferrer"
             variant="white"
             color="dark"
           >
@@ -79,6 +73,7 @@ function Card({ image, title, category, imagePosition, link, website, repo }: Ca
             component="a"
             href={repo}
             target="_blank"
+            rel="noopener noreferrer"
             variant="white"
             color="dark"
           >
@@ -100,6 +95,13 @@ const data = [
     website: "https://brewspot.leonardosouza.dev/",
   },
   {
+    image: agroraculum,
+    title: "AgrOraculum",
+    category: "Vue 3 - FastAPI - NDVI/EVI - Mapas",
+    imagePosition: "center",
+    link: "https://agroraculum.leonardosouza.dev/",
+  },
+  {
     image: marigilLandingPage,
     title: "Mari Gil — Landing Page",
     category: "Nuxt 4 - Vue 3 - Tailwind - TikTok Shop UGC",
@@ -113,13 +115,6 @@ const data = [
     category: "React - Vite - Express - YouTube",
     imagePosition: "center top",
     link: "https://karaoke-queue-zeta.vercel.app/",
-  },
-  {
-    image: agroraculum,
-    title: "AgrOraculum",
-    category: "Vue 3 - FastAPI - NDVI/EVI - Mapas",
-    imagePosition: "center",
-    link: "https://agroraculum.leonardosouza.dev/",
   },
   {
     image: lex,
@@ -152,7 +147,7 @@ export function CardsCarousel() {
   ));
 
   return (
-    <Container size="xl" mb={rem(36)}>
+    <Container size="xl" mb={rem(36)} id="projects">
       <Title ta={"center"} order={2} fw={600} mb={"lg"}>
         {t("projects.title")}
       </Title>
@@ -161,7 +156,9 @@ export function CardsCarousel() {
         slideGap={{ base: rem(2), sm: "xl" }}
         align="start"
         slidesToScroll={1}
+        withIndicators
         loop
+        classNames={{ indicator: classes.indicator, indicators: classes.indicators }}
       >
         {slides}
       </Carousel>

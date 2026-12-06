@@ -35,6 +35,7 @@ export function HeroTitle() {
             component="a"
             href="https://www.linkedin.com/in/leonardo-sf98/"
             target="_blank"
+            rel="noopener noreferrer"
             size="xl"
             className={classes.control}
             variant="gradient"
@@ -48,6 +49,7 @@ export function HeroTitle() {
             component="a"
             href="https://github.com/leonardosf98"
             target="_blank"
+            rel="noopener noreferrer"
             size="xl"
             variant="default"
             className={classes.control}

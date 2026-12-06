@@ -16,7 +16,7 @@ const data = [
   {
     image: distritoImg,
     companyName: "Distrito",
-    stacks: "Next.js, Python, GCP, Github Actions" + "\n",
+    stacks: "Next.js, Python, GCP, Github Actions",
     companyLinkedin: "https://www.linkedin.com/company/distrito-me/",
   },
   {
@@ -37,13 +37,13 @@ export function GridAsymmetrical() {
   const { t } = useTranslation();
 
   return (
-    <Container size="xl" mb={rem(36)}>
+    <Container size="xl" mb={rem(36)} id="experience">
       <Title ta={"center"} order={2} fw={600} mb={"lg"}>
         {t("companies.title")}
       </Title>
       <Grid>
-        {data.map((item, idx) => (
-          <Grid.Col key={idx} span={{ base: 6, xs: 3 }}>
+        {data.map((item) => (
+          <Grid.Col key={item.companyName} span={{ base: 6, xs: 3 }}>
             <UserInfoAction
               image={item.image}
               companyName={item.companyName}

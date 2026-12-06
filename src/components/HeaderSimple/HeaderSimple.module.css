@@ -1,6 +1,13 @@
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   height: rem(56px);
-  background-color: var(--mantine-color-body);
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.85),
+    rgba(26, 27, 30, 0.85)
+  );
+  backdrop-filter: blur(8px);
   border-bottom: rem(1px) solid
     light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
 }
@@ -10,6 +17,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+  color: inherit;
+  text-decoration: none;
 }
 
 .link {

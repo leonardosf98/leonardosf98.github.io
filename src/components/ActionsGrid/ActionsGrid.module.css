@@ -35,21 +35,25 @@
     background-color 150ms ease;
 }
 
+.item[data-link] {
+  border: rem(1px) solid var(--mantine-color-blue-3);
+}
+
 /* Hover desktop */
 @media (hover: hover) {
-  .item:hover {
+  .item[data-link]:hover {
     box-shadow: var(--mantine-shadow-md);
     transform: scale(1.05);
   }
 
-  .item:hover .externalIcon {
+  .item[data-link]:hover .externalIcon {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
 @media (hover: none) {
-  .item:active {
+  .item[data-link]:active {
     box-shadow: var(--mantine-shadow-md);
     transform: scale(1.05);
   }

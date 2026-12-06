@@ -3,6 +3,7 @@
     "links": {
       "about": "About me",
       "skills": "Skills",
+      "experience": "Experience",
       "projects": "Projects"
     },
     "siteTitle": "leonardosouza.dev",
@@ -26,7 +27,12 @@
     "bulletTwoTitle": "Building agents & agentic programming",
     "bulletTwoContent": "I build agents for coding, Jira board management, and workflow automation, plus skills that standardize how they work. I code with agents every day using Cursor, Claude Code, and GitHub Copilot — at Intelipost, they're part of our development flow, from spec to pull request.",
     "bulletThreeTitle": "Academic background & international experience",
-    "bulletThreeContent": "Undergraduate in Internet Systems (FATEC). I was a Programming Logic teaching assistant and completed an academic exchange through FATEC at the Polytechnic Institute of Bragança (Portugal), with coursework entirely in English."
+    "bulletThreeContent": "Graduated in Internet Systems (FATEC). I was a Programming Logic teaching assistant and completed an academic exchange through FATEC at the Polytechnic Institute of Bragança (Portugal), with coursework entirely in English.",
+    "story": {
+      "fcamara": "At FCamara",
+      "tcc": "Presenting my final thesis",
+      "ipb": "Exchange at IPB, Portugal"
+    }
   },
   "skills": {
     "title": "Skills",
@@ -53,5 +59,8 @@
   },
   "companies": {
     "title": "Companies I've worked at"
+  },
+  "footer": {
+    "rights": "All rights reserved."
   }
 }

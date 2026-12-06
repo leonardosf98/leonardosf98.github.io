@@ -1,4 +1,5 @@
 import { Avatar, Button, Paper, Text } from "@mantine/core";
+import { IconBrandLinkedin } from "@tabler/icons-react";
 
 type UserInfoActionProps = {
   image: string;
@@ -25,7 +26,7 @@ export function UserInfoAction({
         flexDirection: "column",
       }}
     >
-      <Avatar src={image} size={120} radius={120} mx="auto" />
+      <Avatar src={image} alt={companyName} size={120} radius={120} mx="auto" />
 
       <Text ta="center" fz="lg" fw={500} mt="md">
         {companyName}
@@ -36,10 +37,11 @@ export function UserInfoAction({
       </Text>
 
       <Button
-        onClick={() =>
-          companyLinkedin &&
-          window.open(companyLinkedin, "_blank", "noopener,noreferrer")
-        }
+        component="a"
+        href={companyLinkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        leftSection={<IconBrandLinkedin size={16} />}
         variant="default"
         fullWidth
         mt="auto"

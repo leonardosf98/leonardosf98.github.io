@@ -1,5 +1,4 @@
 import {
-  Image,
   Container,
   Title,
   Flex,
@@ -9,8 +8,16 @@ import {
 } from "@mantine/core";
 import { IconCheck } from "@tabler/icons-react";
 import classes from "./HeroBullets.module.css";
-import programming from "./programming.svg";
+import fcamaraPhoto from "../../assets/story/fcamara.webp";
+import tccPhoto from "../../assets/story/tcc-presentation.webp";
+import ipbPhoto from "../../assets/story/ipb-student-card.webp";
 import { useTranslation } from "react-i18next";
+
+const storyPhotos = [
+  { id: "fcamara", src: fcamaraPhoto, position: "center top" },
+  { id: "tcc", src: tccPhoto, position: "center 30%" },
+  { id: "ipb", src: ipbPhoto, position: "center" },
+];
 
 export function HeroBullets() {
   const { t } = useTranslation();
@@ -52,7 +59,23 @@ export function HeroBullets() {
               </List.Item>
             </List>
           </div>
-          <Image src={programming} className={classes.image} />
+          <div className={classes.story}>
+            {storyPhotos.map((photo) => (
+              <figure
+                key={photo.id}
+                className={classes.photo}
+                data-slot={photo.id}
+              >
+                <img
+                  src={photo.src}
+                  alt={t(`hero.story.${photo.id}`)}
+                  style={{ objectPosition: photo.position }}
+                  loading="lazy"
+                />
+                <figcaption>{t(`hero.story.${photo.id}`)}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </Flex>
     </Container>

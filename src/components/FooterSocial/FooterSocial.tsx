@@ -10,12 +10,17 @@ import { useTranslation } from "react-i18next";
 export function FooterSocial() {
   const { t } = useTranslation();
   return (
-    <div className={classes.footer}>
+    <footer className={classes.footer}>
       <Container className={classes.inner}>
-        <Group>
-          <IconDeviceDesktopCode size={28} />
-          <Text>{t("header.siteTitle")}</Text>
-        </Group>
+        <div>
+          <Group>
+            <IconDeviceDesktopCode size={28} />
+            <Text>{t("header.siteTitle")}</Text>
+          </Group>
+          <Text size="xs" c="dimmed" mt={4}>
+            © {new Date().getFullYear()} Leonardo Souza. {t("footer.rights")}
+          </Text>
+        </div>
         <Group
           gap={"md"}
           className={classes.links}
@@ -28,6 +33,9 @@ export function FooterSocial() {
             variant="subtle"
             component="a"
             href="https://www.linkedin.com/in/leonardo-sf98/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
           >
             <IconBrandLinkedin
               style={{ width: rem(30), height: rem(30) }}
@@ -40,6 +48,9 @@ export function FooterSocial() {
             variant="subtle"
             component="a"
             href="https://github.com/leonardosf98"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
           >
             <IconBrandGithub
               style={{ width: rem(30), height: rem(30) }}
@@ -48,6 +59,6 @@ export function FooterSocial() {
           </ActionIcon>
         </Group>
       </Container>
-    </div>
+    </footer>
   );
 }

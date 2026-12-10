@@ -1,5 +1,10 @@
 .card {
-  height: rem(440px);
+  position: relative;
+  padding: var(--mantine-spacing-xl);
+  overflow: hidden;
+  height: 100%;
+  min-height: rem(440px);
+  gap: var(--mantine-spacing-md);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -28,6 +33,86 @@
 
 .card:hover {
   box-shadow: var(--mantine-shadow-xl);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(rem(8px));
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.heading,
+.story,
+.actions {
+  position: relative;
+}
+
+.story {
+  color: var(--mantine-color-white);
+  font-size: rem(15px);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(rem(8px));
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.storyToggle {
+  display: none;
+  position: absolute;
+  top: var(--mantine-spacing-sm);
+  right: var(--mantine-spacing-sm);
+  z-index: 1;
+}
+
+.card[data-story-open]::before,
+.card:has(:focus-visible)::before {
+  opacity: 1;
+}
+
+.card[data-story-open] .story,
+.card:has(:focus-visible) .story {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .card {
+    padding-inline: rem(56px);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card:hover .story {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .controls {
+    display: none;
+  }
+
+  .storyToggle {
+    display: inline-flex;
+  }
+
+  .heading {
+    padding-right: rem(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .story {
+    transition: none;
+  }
 }
 
 .indicators {

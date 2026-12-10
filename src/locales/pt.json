@@ -55,7 +55,18 @@
     "title": "Alguns dos meus melhores projetos",
     "accessProject": "Acessar projeto",
     "accessWebsite": "Acessar site",
-    "accessRepo": "Acessar repositório"
+    "accessRepo": "Acessar repositório",
+    "showStory": "Ver a história do projeto",
+    "hideStory": "Fechar a história do projeto",
+    "stories": {
+      "brewspot": "No Brasil, quem gosta de café especial descobre lugares por Instagram, indicação e guias em PDF. Criei o mapa que faltava: cafeterias e torrefações escolhidas uma a uma, num app sem conta e que continua funcionando offline, inclusive em viagem.",
+      "agroraculum": "Antes de ser dev, me formei em Nutrição, e estudei SIG em Portugal. Meu TCC juntou tudo isso: você desenha um talhão no mapa e acompanha a saúde da vegetação ao longo do tempo, com imagens do satélite Sentinel-2.",
+      "prRiskTier": "Duas linhas numa fronteira de segurança podem pesar mais que 500 de interface. Nascida no AgrOraculum, esta GitHub Action comenta em cada pull request o nível de risco, o que o CI provou e o que ainda pede um olhar humano. Regras fixas, sem IA decidindo.",
+      "auctionPlatform": "O que acontece com um leilão se um serviço cai no meio do lance ou a mensagem chega duas vezes? Este projeto acadêmico responde com quatro microsserviços Spring Boot que combinam REST e filas e seguem corretos sob concorrência, falhas e reentregas.",
+      "communityLibrary": "Um trabalho de faculdade em Haskell que virou uma biblioteca completa: sócios pedem livros e retiram no balcão, e bibliotecários cuidam de empréstimos, multas e filas de reserva. Começou como monolito e virou uma API com frontend separado em Next.js.",
+      "lex": "Fiz esta demo para uma palestra na Orange Juice, a comunidade de tecnologia da FCamara. Você conversa com um bot para marcar uma consulta no dentista: o Amazon Lex entende o pedido, uma Lambda valida e um backend em FastAPI grava o horário.",
+      "marigil": "Mari Gil vende ao vivo no TikTok Shop e cria conteúdo para marcas. Esta página transforma esse trabalho em apresentação comercial: resultados, cases, vídeos e preços num lugar só, com caminho direto para o WhatsApp de quem quer fechar parceria."
+    }
   },
   "companies": {
     "title": "Empresas onde atuei"

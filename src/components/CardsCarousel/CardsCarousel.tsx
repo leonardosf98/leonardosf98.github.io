@@ -1,18 +1,21 @@
+import { useId, useState } from "react";
 import { Carousel } from "@mantine/carousel";
-import wordle from "../../assets/wordle.png";
 import prRiskTier from "../../assets/pr-risk-tier.png";
 import lex from "../../assets/lex.gif";
 import agroraculum from "../../assets/agroraculum.png";
-import karaokeQueue from "../../assets/karaoke-queue.png";
+import auctionPlatform from "../../assets/auction-platform.webp";
+import communityLibrary from "../../assets/community-library.webp";
 import marigilLandingPage from "../../assets/marigil-landing-page.png";
 import brewspot from "../../assets/brewspot.png";
 
-import { Paper, Text, Title, Button, rem, Group } from "@mantine/core";
+import { ActionIcon, Paper, Text, Title, Button, rem, Group } from "@mantine/core";
+import { IconInfoCircle, IconX } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import classes from "./CardsCarousel.module.css";
 import { Container } from "@mantine/core";
 
 interface CardProps {
+  id: string;
   image: string;
   title: string;
   category: string;
@@ -22,20 +25,35 @@ interface CardProps {
   repo?: string;
 }
 
-function Card({ image, title, category, imagePosition, link, website, repo }: CardProps) {
+function Card({ id, image, title, category, imagePosition, link, website, repo }: CardProps) {
   const { t } = useTranslation();
+  const [storyOpen, setStoryOpen] = useState(false);
+  const storyId = useId();
   return (
     <Paper
       shadow="md"
-      p="xl"
       radius="md"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.55)), url(${image})`,
+        backgroundImage: `linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.7) 30%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.55)), url(${image})`,
         backgroundPosition: imagePosition ?? "center",
       }}
       className={classes.card}
+      data-story-open={storyOpen || undefined}
     >
-      <div>
+      <ActionIcon
+        className={classes.storyToggle}
+        variant="white"
+        color="dark"
+        radius="xl"
+        size="lg"
+        aria-label={t(storyOpen ? "projects.hideStory" : "projects.showStory")}
+        aria-expanded={storyOpen}
+        aria-controls={storyId}
+        onClick={() => setStoryOpen((open) => !open)}
+      >
+        {storyOpen ? <IconX size={18} /> : <IconInfoCircle size={20} />}
+      </ActionIcon>
+      <div className={classes.heading}>
         <Text className={classes.category} size="xs">
           {category}
         </Text>
@@ -43,7 +61,10 @@ function Card({ image, title, category, imagePosition, link, website, repo }: Ca
           {title}
         </Title>
       </div>
-      <Group>
+      <Text id={storyId} className={classes.story}>
+        {t(`projects.stories.${id}`)}
+      </Text>
+      <Group className={classes.actions}>
         {link && (
           <Button
             component="a"
@@ -87,6 +108,7 @@ function Card({ image, title, category, imagePosition, link, website, repo }: Ca
 
 const data = [
   {
+    id: "brewspot",
     image: brewspot,
     title: "BrewSpot",
     category: "Flutter - Supabase - SQLite offline - AdMob",
@@ -95,13 +117,46 @@ const data = [
     website: "https://brewspot.leonardosouza.dev/",
   },
   {
+    id: "agroraculum",
     image: agroraculum,
     title: "AgrOraculum",
-    category: "Vue 3 - FastAPI - NDVI/EVI - Mapas",
+    category: "Vue 3 - FastAPI - Flutter - NDVI/EVI - Mapas",
     imagePosition: "center",
     link: "https://agroraculum.leonardosouza.dev/",
   },
   {
+    id: "prRiskTier",
+    image: prRiskTier,
+    title: "PR Risk Tier",
+    category: "Python - GitHub Actions - CI/CD",
+    imagePosition: "center",
+    repo: "https://github.com/leonardosf98/pr-risk-tier",
+  },
+  {
+    id: "auctionPlatform",
+    image: auctionPlatform,
+    title: "Distributed Auction Platform",
+    category: "Java - Spring Boot - ActiveMQ Artemis - PostgreSQL - Vue 3",
+    imagePosition: "right top",
+    repo: "https://github.com/leonardosf98/distributed-auction-platform",
+  },
+  {
+    id: "communityLibrary",
+    image: communityLibrary,
+    title: "Community Library",
+    category: "Haskell - Yesod - Next.js - PostgreSQL",
+    imagePosition: "center top",
+    repo: "https://github.com/leonardosf98/yesod-biblioteca",
+  },
+  {
+    id: "lex",
+    image: lex,
+    title: "AWS Lex & Python",
+    category: "Python - Vue - AWS",
+    repo: "https://github.com/leonardosf98/lex_python",
+  },
+  {
+    id: "marigil",
     image: marigilLandingPage,
     title: "Mari Gil — Landing Page",
     category: "Nuxt 4 - Vue 3 - Tailwind - TikTok Shop UGC",
@@ -109,39 +164,12 @@ const data = [
     link: "https://marigil-landing-page.vercel.app/",
     repo: "https://github.com/leonardosf98/marigil-landing-page",
   },
-  {
-    image: karaokeQueue,
-    title: "Karaoke Queue",
-    category: "React - Vite - Express - YouTube",
-    imagePosition: "center top",
-    link: "https://karaoke-queue-zeta.vercel.app/",
-  },
-  {
-    image: lex,
-    title: "AWS Lex & Python",
-    category: "Python - Vue - AWS",
-    repo: "https://github.com/leonardosf98/lex_python",
-  },
-  {
-    image: wordle,
-    title: "Wordle",
-    category: "Javascript Vanilla - HTML - CSS",
-    link: "https://wordle-leonardosf.vercel.app/",
-    repo: "https://github.com/leonardosf98/wordle",
-  },
-  {
-    image: prRiskTier,
-    title: "PR Risk Tier",
-    category: "Python - GitHub Actions - CI/CD",
-    imagePosition: "center",
-    repo: "https://github.com/leonardosf98/pr-risk-tier",
-  },
 ];
 
 export function CardsCarousel() {
   const { t } = useTranslation();
   const slides = data.map((item) => (
-    <Carousel.Slide key={item.title}>
+    <Carousel.Slide key={item.id}>
       <Card {...item} />
     </Carousel.Slide>
   ));
@@ -158,7 +186,11 @@ export function CardsCarousel() {
         slidesToScroll={1}
         withIndicators
         loop
-        classNames={{ indicator: classes.indicator, indicators: classes.indicators }}
+        classNames={{
+          controls: classes.controls,
+          indicator: classes.indicator,
+          indicators: classes.indicators,
+        }}
       >
         {slides}
       </Carousel>

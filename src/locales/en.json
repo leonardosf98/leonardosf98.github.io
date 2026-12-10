@@ -55,7 +55,18 @@
     "title": "Some of my best projects",
     "accessProject": "Access project",
     "accessWebsite": "Access website",
-    "accessRepo": "Access repository"
+    "accessRepo": "Access repository",
+    "showStory": "Show project story",
+    "hideStory": "Hide project story",
+    "stories": {
+      "brewspot": "In Brazil, people find specialty coffee through Instagram, tips from friends and PDF guides. I built the map I felt was missing: cafés and roasters picked one by one, in an app that needs no account and keeps working offline, even when you're travelling.",
+      "agroraculum": "I graduated in Nutrition before becoming a developer, and studied GIS in Portugal. My final thesis brought it all together: you draw a field on the map and follow the health of its vegetation over time, using Sentinel-2 satellite images.",
+      "prRiskTier": "Two lines in a security boundary can matter more than a 500-line UI refactor. Born inside AgrOraculum, this GitHub Action comments on every pull request with its risk level, what CI has proven and what still needs a human eye. Fixed rules, no AI deciding.",
+      "auctionPlatform": "What happens to an auction when a service goes down mid-bid or a message arrives twice? This academic project answers with four Spring Boot microservices that combine REST and queues, and stay correct under concurrency, failures and redelivery.",
+      "communityLibrary": "A college assignment in Haskell that grew into a full library: members reserve books and pick them up at the desk, while librarians handle loans, fines and waiting lists. It started as a monolith and became an API with a separate Next.js frontend.",
+      "lex": "I built this demo for a talk at Orange Juice, FCamara's tech community. You chat with a bot to book a dentist appointment: Amazon Lex understands the request, a Lambda validates it and a FastAPI backend saves the time slot.",
+      "marigil": "Mari Gil sells live on TikTok Shop and creates content for brands. This page turns that work into a pitch: results, success stories, videos and pricing in one place, with a direct path to WhatsApp for brands that want to work together."
+    }
   },
   "companies": {
     "title": "Companies I've worked at"

@@ -55,7 +55,18 @@
     "title": "Algunos de mis mejores proyectos",
     "accessProject": "Acceder al proyecto",
     "accessWebsite": "Acceder al sitio web",
-    "accessRepo": "Acceder al repositorio"
+    "accessRepo": "Acceder al repositorio",
+    "showStory": "Ver la historia del proyecto",
+    "hideStory": "Cerrar la historia del proyecto",
+    "stories": {
+      "brewspot": "En Brasil, quienes disfrutan del café de especialidad descubren lugares por Instagram, recomendaciones y guías en PDF. Creé el mapa que faltaba: cafeterías y tostadores elegidos uno a uno, en una app sin cuenta que sigue funcionando sin conexión, incluso de viaje.",
+      "agroraculum": "Antes de ser desarrollador me gradué en Nutrición, y estudié SIG en Portugal. Mi trabajo de fin de grado unió todo eso: dibujas una parcela en el mapa y sigues la salud de su vegetación a lo largo del tiempo, con imágenes del satélite Sentinel-2.",
+      "prRiskTier": "Dos líneas en una frontera de seguridad pueden pesar más que 500 de interfaz. Nacida en AgrOraculum, esta GitHub Action comenta en cada pull request el nivel de riesgo, lo que el CI probó y lo que aún pide una mirada humana. Reglas fijas, sin IA decidiendo.",
+      "auctionPlatform": "¿Qué pasa con una subasta si un servicio cae en plena puja o un mensaje llega dos veces? Este proyecto académico responde con cuatro microservicios Spring Boot que combinan REST y colas, y siguen siendo correctos ante concurrencia, fallos y reentregas.",
+      "communityLibrary": "Un trabajo universitario en Haskell que se convirtió en una biblioteca completa: los socios piden libros y los retiran en el mostrador, y los bibliotecarios gestionan préstamos, multas y reservas. Empezó como monolito y pasó a ser una API con frontend en Next.js.",
+      "lex": "Hice esta demo para una charla en Orange Juice, la comunidad tecnológica de FCamara. Conversas con un bot para pedir cita con el dentista: Amazon Lex entiende el pedido, una Lambda lo valida y un backend en FastAPI guarda el horario.",
+      "marigil": "Mari Gil vende en vivo en TikTok Shop y crea contenido para marcas. Esta página convierte ese trabajo en una presentación comercial: resultados, casos, videos y precios en un solo lugar, con acceso directo a WhatsApp para las marcas interesadas."
+    }
   },
   "companies": {
     "title": "Empresas donde trabajé"
